@@ -1,0 +1,9 @@
+# robots.txt pour JIGEENINDEX SENEGAL
+# Guide les moteurs de recherche (Google, Bing...)
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# Sitemap
+Sitemap: https://jigeenindex.org/sitemap.xml

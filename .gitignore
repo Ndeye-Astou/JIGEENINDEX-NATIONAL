@@ -1,0 +1,20 @@
+# ============ OS / IDE ============
+Thumbs.db
+.DS_Store
+*.log
+.vscode/
+.idea/
+
+# ============ Node (si ajouté plus tard) ============
+node_modules/
+npm-debug.log*
+
+# ============ Scripts de setup Windows (uniquement pour vous) ============
+setup-jigeenindex.bat
+corriger-images.bat
+*.bat
+
+# ============ Fichiers temporaires ============
+*.tmp
+*.bak
+~*
