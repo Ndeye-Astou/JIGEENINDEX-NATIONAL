@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Les 9 commissions JEADER — JIGEENINDEX SENEGAL</title>
+  <meta name="description" content="Les 9 commissions JEADER — Communauté, solidarité, entraide autour des projets de JEADER.">
+  <meta name="theme-color" content="#0B3C5D">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { deep: '#0B3C5D', violet: '#6C4AB6', gold: '#F2C94C', cream: '#FFF9EC', light: '#F0F4F8', deepLight: '#134A6B' }, fontFamily: { heading: ['Playfair Display', 'Georgia', 'serif'], body: ['DM Sans', 'Arial', 'sans-serif'] } } } }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="font-body text-gray-800 bg-white">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-block">
+      <div class="logo-img"><img src="assets/images/logo.jpg" alt="Logo" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Playfair Display;font-weight:800;color:#0B3C5D\'>JI</span>'"></div>
+      <div class="logo-text"><strong>JIGEENINDEX</strong><span>Sénégal</span></div>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-item" href="index.html" data-i18n="nav.accueil">Accueil</a>
+      <div class="nav-dropdown"><span class="nav-item"><span data-i18n="nav.observatoire">Observatoire</span> ▾</span><div class="dropdown-menu"><a href="dashboard.html" data-i18n="nav.dashboard">Tableau de bord</a><a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a><a href="indicateurs.html" data-i18n="nav.indicateurs">Indicateurs</a></div></div>
+      <div class="nav-dropdown"><span class="nav-item"><span data-i18n="nav.ressources">Ressources</span> ▾</span><div class="dropdown-menu"><a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a><a href="signalement.html" data-i18n="nav.signalement">Signalement</a><a href="evenements.html" data-i18n="nav.evenements">Événements</a></div></div>
+      <div class="nav-dropdown"><span class="nav-item"><span data-i18n="nav.engagement">Engagement</span> ▾</span><div class="dropdown-menu"><a href="jigeenindeer.html" style="color:#F2C94C;font-weight:700" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a><a href="partenaires.html" data-i18n="nav.partenaires">Partenaires</a><a href="opportunites.html" data-i18n="nav.opportunites">Engagement & collaboration</a><a href="commissions.html" data-i18n="nav.communaute">Communauté</a></div></div>
+      <a class="nav-item" href="about.html" data-i18n="nav.about">À propos</a>
+      <a class="nav-item" href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <select id="langSwitcher" class="lang-select"><option value="fr">FR</option><option value="en">EN</option></select>
+    <button id="mobileToggle" class="mobile-toggle"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+  </div>
+</header>
+
+<div id="mobileMenu" class="mobile-menu">
+  <div class="mobile-menu-head"><span style="font-family:var(--font-heading);font-weight:700;font-size:1.1rem;color:var(--deep)">Menu</span><button id="mobileClose" class="mobile-toggle"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <nav class="mobile-menu-body">
+    <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+    <div><button class="acc-btn" onclick="toggleAccordion(this)"><span data-i18n="nav.observatoire">Observatoire</span><span>▾</span></button><div class="acc-content"><a href="dashboard.html" data-i18n="nav.dashboard">Tableau de bord</a><a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a><a href="indicateurs.html" data-i18n="nav.indicateurs">Indicateurs</a></div></div>
+    <div><button class="acc-btn" onclick="toggleAccordion(this)"><span data-i18n="nav.ressources">Ressources</span><span>▾</span></button><div class="acc-content"><a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a><a href="signalement.html" data-i18n="nav.signalement">Signalement</a><a href="evenements.html" data-i18n="nav.evenements">Événements</a></div></div>
+    <div><button class="acc-btn" onclick="toggleAccordion(this)"><span data-i18n="nav.engagement">Engagement</span><span>▾</span></button><div class="acc-content"><a href="jigeenindeer.html" style="color:#F2C94C;font-weight:700" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a><a href="partenaires.html" data-i18n="nav.partenaires">Partenaires</a><a href="opportunites.html" data-i18n="nav.opportunites">Engagement & collaboration</a><a href="commissions.html" data-i18n="nav.communaute">Communauté</a></div></div>
+    <a href="about.html" data-i18n="nav.about">À propos</a>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)"><select id="langSwitcherMobile" class="lang-select" style="width:100%"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option></select></div>
+  </nav>
+</div>
+
+<section style="position:relative;padding:5rem 0;overflow:hidden;background:linear-gradient(135deg,#0B3C5D 0%,#134A6B 100%)">
+  <div style="position:absolute;inset:0;opacity:.2;background-image:url('assets/images/commission.jpg');background-size:cover;background-position:center"></div>
+  <div class="container" style="position:relative;text-align:center;color:white">
+    <span class="hero-badge" data-i18n="community.badge">JEADER · Communauté</span>
+    <h1 style="color:#fff;font-size:clamp(2rem,5vw,3.5rem);font-weight:800;margin-bottom:1rem" data-i18n="community.title">LES 9 COMMISSIONS JEADER</h1>
+    <p style="color:rgba(255,255,255,.9);font-size:1.1rem;max-width:48rem;margin:0 auto" data-i18n="community.subtitle">
+      Interaction, communication, entraide, solidarité et soutien mutuel autour des projets de JEADER. Cliquez sur une commission pour découvrir son objectif et rejoindre la communauté.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3" id="commissionsGrid"></div>
+
+    <div style="margin-top:3rem;background:var(--light);border-radius:1rem;padding:2.5rem;text-align:center">
+      <h3 data-i18n="community.join_title">Rejoindre une commission</h3>
+      <p style="margin:1rem 0 1.5rem;max-width:42rem;margin-left:auto;margin-right:auto" data-i18n="community.join_desc">
+        Vous souhaitez participer aux activités d'une commission, proposer un projet ou contribuer à la communauté JEADER ? Contactez-nous.
+      </p>
+      <a href="contact.html" class="btn btn-violet btn-lg">
+        <i data-lucide="mail" style="width:1.1rem;height:1.1rem"></i>
+        <span data-i18n="community.contact_btn">Contacter JEADER</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MODALE COMMISSION -->
+<div id="commissionModal" class="modal" onclick="closeModal(event, 'commissionModal')">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+      <div style="display:flex;align-items:center;gap:1rem">
+        <div id="modalCommissionIcon" style="width:4rem;height:4rem;border-radius:.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0"></div>
+        <div>
+          <h3 id="modalCommissionName" style="font-family:var(--font-heading);font-size:1.5rem;font-weight:700;color:var(--deep)"></h3>
+          <p id="modalCommissionSlogan" style="font-size:.9rem;color:var(--text-soft)"></p>
+        </div>
+      </div>
+      <button onclick="closeModal(null, 'commissionModal')" style="color:var(--text-soft);font-size:1.5rem;line-height:1" aria-label="Fermer">✕</button>
+    </div>
+    <div id="modalCommissionBody" style="font-size:.95rem;line-height:1.7;color:var(--text)"></div>
+    <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)">
+      <a href="contact.html" class="btn btn-violet" style="width:100%">
+        <i data-lucide="mail" style="width:1.1rem;height:1.1rem"></i>
+        <span data-i18n="community.contact_btn">Contacter JEADER</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div><h4>JIGEENINDEX</h4><p style="font-size:.85rem" data-i18n="footer.tagline">Observatoire digital national des conditions des femmes au Sénégal. Données ouvertes pour l'action.</p></div>
+    <div><h4 data-i18n="footer.observatory">Observatoire</h4><ul><li><a href="dashboard.html" data-i18n="nav.dashboard">Tableau de bord</a></li><li><a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a></li><li><a href="indicateurs.html" data-i18n="nav.indicateurs">Indicateurs</a></li></ul></div>
+    <div><h4 data-i18n="footer.resources">Ressources</h4><ul><li><a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a></li><li><a href="signalement.html" data-i18n="nav.signalement">Signalement</a></li><li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li></ul></div>
+    <div><h4 data-i18n="footer.engagement">Engagement</h4><ul><li><a href="jigeenindeer.html" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a></li><li><a href="partenaires.html" data-i18n="nav.partenaires">Partenaires</a></li><li><a href="legal.html" data-i18n="nav.legal">Mentions légales</a></li><li><a href="about.html" data-i18n="nav.about">À propos</a></li><li><a href="contact.html" data-i18n="nav.contact">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span data-i18n="footer.copyright">© 2015–2026 JEADER · JIGEENINDEX.org — Tous droits réservés ·</span> <a href="legal.html" data-i18n="nav.legal">Mentions légales</a></div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Top">↑</button>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

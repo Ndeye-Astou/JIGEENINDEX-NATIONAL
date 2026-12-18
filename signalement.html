@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Signalement confidentiel — JIGEENINDEX SENEGAL</title>
+  <meta name="description" content="Formulaire de signalement confidentiel — Violences basées sur le genre, discrimination, assistance.">
+  <meta name="theme-color" content="#0B3C5D">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { deep: '#0B3C5D', violet: '#6C4AB6', gold: '#F2C94C', cream: '#FFF9EC', light: '#F0F4F8', deepLight: '#134A6B' }, fontFamily: { heading: ['Playfair Display', 'Georgia', 'serif'], body: ['DM Sans', 'Arial', 'sans-serif'] } } } }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="font-body text-gray-800 bg-white">
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-block">
+      <div class="logo-img"><img src="assets/images/logo.jpg" alt="Logo" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Playfair Display;font-weight:800;color:#0B3C5D\'>JI</span>'"></div>
+      <div class="logo-text"><strong>JIGEENINDEX</strong><span>Sénégal</span></div>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-item" href="index.html" data-i18n="nav.accueil">Accueil</a>
+      <div class="nav-dropdown"><span class="nav-item"><span data-i18n="nav.observatoire">Observatoire</span> ▾</span><div class="dropdown-menu"><a href="dashboard.html" data-i18n="nav.dashboard">Tableau de bord</a><a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a><a href="indicateurs.html" data-i18n="nav.indicateurs">Indicateurs</a></div></div>
+      <div class="nav-dropdown"><span class="nav-item"><span data-i18n="nav.ressources">Ressources</span> ▾</span><div class="dropdown-menu"><a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a><a href="signalement.html" data-i18n="nav.signalement">Signalement</a><a href="evenements.html" data-i18n="nav.evenements">Événements</a></div></div>
+      <div class="nav-dropdown"><span class="nav-item"><span data-i18n="nav.engagement">Engagement</span> ▾</span><div class="dropdown-menu"><a href="jigeenindeer.html" style="color:#F2C94C;font-weight:700" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a><a href="partenaires.html" data-i18n="nav.partenaires">Partenaires</a><a href="opportunites.html" data-i18n="nav.opportunites">Engagement & collaboration</a><a href="commissions.html" data-i18n="nav.communaute">Communauté</a></div></div>
+      <a class="nav-item" href="about.html" data-i18n="nav.about">À propos</a>
+      <a class="nav-item" href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <select id="langSwitcher" class="lang-select"><option value="fr">FR</option><option value="en">EN</option></select>
+    <button id="mobileToggle" class="mobile-toggle"><svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
+  </div>
+</header>
+
+<div id="mobileMenu" class="mobile-menu">
+  <div class="mobile-menu-head"><span style="font-family:var(--font-heading);font-weight:700;font-size:1.1rem;color:var(--deep)">Menu</span><button id="mobileClose" class="mobile-toggle"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+  <nav class="mobile-menu-body">
+    <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+    <div><button class="acc-btn" onclick="toggleAccordion(this)"><span data-i18n="nav.observatoire">Observatoire</span><span>▾</span></button><div class="acc-content"><a href="dashboard.html" data-i18n="nav.dashboard">Tableau de bord</a><a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a><a href="indicateurs.html" data-i18n="nav.indicateurs">Indicateurs</a></div></div>
+    <div><button class="acc-btn" onclick="toggleAccordion(this)"><span data-i18n="nav.ressources">Ressources</span><span>▾</span></button><div class="acc-content"><a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a><a href="signalement.html" data-i18n="nav.signalement">Signalement</a><a href="evenements.html" data-i18n="nav.evenements">Événements</a></div></div>
+    <div><button class="acc-btn" onclick="toggleAccordion(this)"><span data-i18n="nav.engagement">Engagement</span><span>▾</span></button><div class="acc-content"><a href="jigeenindeer.html" style="color:#F2C94C;font-weight:700" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a><a href="partenaires.html" data-i18n="nav.partenaires">Partenaires</a><a href="opportunites.html" data-i18n="nav.opportunites">Engagement & collaboration</a><a href="commissions.html" data-i18n="nav.communaute">Communauté</a></div></div>
+    <a href="about.html" data-i18n="nav.about">À propos</a>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)"><select id="langSwitcherMobile" class="lang-select" style="width:100%"><option value="fr">🇫🇷 Français</option><option value="en">🇬🇧 English</option></select></div>
+  </nav>
+</div>
+
+<section style="background:linear-gradient(135deg,#0B3C5D 0%,#134A6B 100%);padding:4rem 0;text-align:center;color:white">
+  <div class="container">
+    <h1 style="color:#fff" data-i18n="report.title">Signalement</h1>
+    <p style="color:rgba(255,255,255,.85);margin-top:.75rem;font-size:1.05rem" data-i18n="report.subtitle">Formulaire de signalement confidentiel</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:48rem">
+
+    <!-- Process -->
+    <div class="card" style="padding:1.5rem;margin-bottom:2rem">
+      <h2 style="font-size:1.15rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem">
+        <i data-lucide="lock" style="width:1.25rem;height:1.25rem;color:var(--violet)"></i>
+        <span data-i18n="report.process_title">Comment votre signalement est traité</span>
+      </h2>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;font-size:.9rem;color:var(--text-soft)" class="process-grid">
+        <div style="background:var(--light);border-radius:.75rem;padding:1rem;text-align:center">
+          <div style="font-size:1.75rem;margin-bottom:.5rem">1️⃣</div>
+          <p data-i18n="report.step1">Vous remplissez le formulaire.</p>
+        </div>
+        <div style="background:var(--light);border-radius:.75rem;padding:1rem;text-align:center">
+          <div style="font-size:1.75rem;margin-bottom:.5rem">2️⃣</div>
+          <p data-i18n="report.step2">Transmis à l'équipe JEADER.</p>
+        </div>
+        <div style="background:var(--light);border-radius:.75rem;padding:1rem;text-align:center">
+          <div style="font-size:1.75rem;margin-bottom:.5rem">3️⃣</div>
+          <p data-i18n="report.step3">Traité avec confidentialité.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <form id="reportForm" action="https://formspree.io/f/xgawlzny" method="POST" class="card" style="padding:2rem;display:flex;flex-direction:column;gap:1.25rem">
+
+      <div>
+        <label style="display:block;font-size:.85rem;font-weight:500;color:var(--deep);margin-bottom:.4rem" data-i18n="report.type_label">Type de signalement</label>
+        <select name="type" required style="width:100%;border:1px solid var(--border);border-radius:.5rem;padding:.65rem 1rem;font-size:.9rem">
+          <option value="" data-i18n="report.select">Sélectionnez…</option>
+          <option value="vbg" data-i18n="report.type_vbg">Violence basée sur le genre</option>
+          <option value="assistance" data-i18n="report.type_assist">Besoin d'assistance</option>
+          <option value="discrimination" data-i18n="report.type_discrim">Discrimination</option>
+          <option value="other" data-i18n="report.type_other">Autre</option>
+        </select>
+      </div>
+
+      <div>
+        <label style="display:block;font-size:.85rem;font-weight:500;color:var(--deep);margin-bottom:.4rem" data-i18n="report.region_label">Région</label>
+        <select id="reportRegion" name="region" required style="width:100%;border:1px solid var(--border);border-radius:.5rem;padding:.65rem 1rem;font-size:.9rem"></select>
+      </div>
+
+      <div>
+        <label style="display:block;font-size:.85rem;font-weight:500;color:var(--deep);margin-bottom:.4rem" data-i18n="report.description_label">Description</label>
+        <textarea name="description" rows="5" required placeholder="Décrivez la situation…" data-i18n-placeholder="report.description_placeholder" style="width:100%;border:1px solid var(--border);border-radius:.5rem;padding:.65rem 1rem;font-size:.9rem;resize:vertical"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-violet" style="width:100%">
+        <i data-lucide="send" style="width:1.1rem;height:1.1rem"></i>
+        <span data-i18n="report.send">Envoyer le signalement</span>
+      </button>
+
+      <p style="font-size:.8rem;color:var(--text-soft);text-align:center;margin-top:.5rem">
+        🔒 Toutes les informations transmises sont traitées de manière confidentielle par l'équipe JEADER.
+      </p>
+    </form>
+
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div><h4>JIGEENINDEX</h4><p style="font-size:.85rem" data-i18n="footer.tagline">Observatoire digital national des conditions des femmes au Sénégal. Données ouvertes pour l'action.</p></div>
+    <div><h4 data-i18n="footer.observatory">Observatoire</h4><ul><li><a href="dashboard.html" data-i18n="nav.dashboard">Tableau de bord</a></li><li><a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a></li><li><a href="indicateurs.html" data-i18n="nav.indicateurs">Indicateurs</a></li></ul></div>
+    <div><h4 data-i18n="footer.resources">Ressources</h4><ul><li><a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a></li><li><a href="signalement.html" data-i18n="nav.signalement">Signalement</a></li><li><a href="evenements.html" data-i18n="nav.evenements">Événements</a></li></ul></div>
+    <div><h4 data-i18n="footer.engagement">Engagement</h4><ul><li><a href="jigeenindeer.html" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a></li><li><a href="partenaires.html" data-i18n="nav.partenaires">Partenaires</a></li><li><a href="legal.html" data-i18n="nav.legal">Mentions légales</a></li><li><a href="about.html" data-i18n="nav.about">À propos</a></li><li><a href="contact.html" data-i18n="nav.contact">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span data-i18n="footer.copyright">© 2015–2026 JEADER · JIGEENINDEX.org — Tous droits réservés ·</span> <a href="legal.html" data-i18n="nav.legal">Mentions légales</a></div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Top">↑</button>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+function handleProcessGrid() {
+  const g = document.querySelector('.process-grid');
+  if (!g) return;
+  g.style.gridTemplateColumns = window.innerWidth < 720 ? '1fr' : 'repeat(3,1fr)';
+}
+window.addEventListener('resize', handleProcessGrid);
+document.addEventListener('DOMContentLoaded', handleProcessGrid);
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>JIGEENINDEX SENEGAL — Observatoire national des conditions des femmes</title>
+  <meta name="description" content="Observatoire digital national des conditions des femmes au Sénégal. 55 indicateurs, 14 régions, 9 piliers. Données ouvertes pour l'action.">
+  <meta name="keywords" content="JIGEENINDEX, Sénégal, femmes, genre, indicateurs, observatoire, JEADER, JIGEENINDEER, ANSD">
+  <meta name="author" content="JEADER — Commission JIGEENINDEER">
+  <meta property="og:title" content="JIGEENINDEX SENEGAL">
+  <meta property="og:description" content="Observatoire national des conditions des femmes au Sénégal — 55 indicateurs, 14 régions, 9 piliers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jigeenindex.org/">
+  <meta property="og:image" content="https://jigeenindex.org/assets/images/logo.jpg">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B3C5D">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: { deep: '#0B3C5D', violet: '#6C4AB6', gold: '#F2C94C', cream: '#FFF9EC', light: '#F0F4F8', deepLight: '#134A6B' },
+        fontFamily: { heading: ['Playfair Display', 'Georgia', 'serif'], body: ['DM Sans', 'Arial', 'sans-serif'] }
+      }}
+    }
+  </script>
+
+  <!-- Icônes Lucide -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Feuille de style personnalisée -->
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body class="font-body text-gray-800 bg-white">
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-block" aria-label="JIGEENINDEX — Accueil">
+      <div class="logo-img">
+        <img src="assets/images/logo.jpg" alt="Logo JIGEENINDEX" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=\'font-family:Playfair Display;font-weight:800;color:#0B3C5D;font-size:1.1rem\'>JI</span>'">
+      </div>
+      <div class="logo-text">
+        <strong>JIGEENINDEX</strong>
+        <span>Sénégal</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a class="nav-item" href="index.html" data-i18n="nav.accueil">Accueil</a>
+
+      <div class="nav-dropdown">
+        <span class="nav-item"><span data-i18n="nav.observatoire">Observatoire</span> ▾</span>
+        <div class="dropdown-menu">
+          <a href="dashboard.html"    data-i18n="nav.dashboard">Tableau de bord</a>
+          <a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a>
+          <a href="indicateurs.html"  data-i18n="nav.indicateurs">Indicateurs</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <span class="nav-item"><span data-i18n="nav.ressources">Ressources</span> ▾</span>
+        <div class="dropdown-menu">
+          <a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a>
+          <a href="signalement.html"  data-i18n="nav.signalement">Signalement</a>
+          <a href="evenements.html"   data-i18n="nav.evenements">Événements</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <span class="nav-item"><span data-i18n="nav.engagement">Engagement</span> ▾</span>
+        <div class="dropdown-menu">
+          <a href="jigeenindeer.html" style="color:#F2C94C;font-weight:700" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a>
+          <a href="partenaires.html"  data-i18n="nav.partenaires">Partenaires</a>
+          <a href="opportunites.html" data-i18n="nav.opportunites">Engagement & collaboration</a>
+          <a href="commissions.html"  data-i18n="nav.communaute">Communauté</a>
+        </div>
+      </div>
+
+      <a class="nav-item" href="about.html"   data-i18n="nav.about">À propos</a>
+      <a class="nav-item" href="contact.html" data-i18n="nav.contact">Contact</a>
+    </nav>
+
+    <select id="langSwitcher" class="lang-select" aria-label="Langue">
+      <option value="fr">FR</option>
+      <option value="en">EN</option>
+    </select>
+
+    <button id="mobileToggle" class="mobile-toggle" aria-label="Ouvrir le menu">
+      <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════ MENU MOBILE ═══════════════ -->
+<div id="mobileMenu" class="mobile-menu" aria-hidden="true">
+  <div class="mobile-menu-head">
+    <span style="font-family:var(--font-heading);font-weight:700;font-size:1.1rem;color:var(--deep)">Menu</span>
+    <button id="mobileClose" class="mobile-toggle" aria-label="Fermer le menu">
+      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-menu-body">
+    <a href="index.html" data-i18n="nav.accueil">Accueil</a>
+
+    <div>
+      <button class="acc-btn" onclick="toggleAccordion(this)">
+        <span data-i18n="nav.observatoire">Observatoire</span><span>▾</span>
+      </button>
+      <div class="acc-content">
+        <a href="dashboard.html"    data-i18n="nav.dashboard">Tableau de bord</a>
+        <a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a>
+        <a href="indicateurs.html"  data-i18n="nav.indicateurs">Indicateurs</a>
+      </div>
+    </div>
+
+    <div>
+      <button class="acc-btn" onclick="toggleAccordion(this)">
+        <span data-i18n="nav.ressources">Ressources</span><span>▾</span>
+      </button>
+      <div class="acc-content">
+        <a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a>
+        <a href="signalement.html"  data-i18n="nav.signalement">Signalement</a>
+        <a href="evenements.html"   data-i18n="nav.evenements">Événements</a>
+      </div>
+    </div>
+
+    <div>
+      <button class="acc-btn" onclick="toggleAccordion(this)">
+        <span data-i18n="nav.engagement">Engagement</span><span>▾</span>
+      </button>
+      <div class="acc-content">
+        <a href="jigeenindeer.html" style="color:#F2C94C;font-weight:700" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a>
+        <a href="partenaires.html"  data-i18n="nav.partenaires">Partenaires</a>
+        <a href="opportunites.html" data-i18n="nav.opportunites">Engagement & collaboration</a>
+        <a href="commissions.html"  data-i18n="nav.communaute">Communauté</a>
+      </div>
+    </div>
+
+    <a href="about.html"   data-i18n="nav.about">À propos</a>
+    <a href="contact.html" data-i18n="nav.contact">Contact</a>
+
+    <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
+      <select id="langSwitcherMobile" class="lang-select" style="width:100%">
+        <option value="fr">🇫🇷 Français</option>
+        <option value="en">🇬🇧 English</option>
+      </select>
+    </div>
+  </nav>
+</div>
+
+<!-- ═══════════════ HERO SLIDER ═══════════════ -->
+<section class="hero" id="heroSlider">
+  <div class="hero-slide active" style="background-image:url('assets/images/hero/hero-1.jpg')">
+    <div class="hero-content">
+      <span class="hero-badge" data-i18n="hero.badge1">JEADER · Observatoire national</span>
+      <h1 data-i18n="hero.title1">JIGEENINDEX SENEGAL</h1>
+      <p data-i18n="hero.subtitle1">Observatoire digital national des conditions des femmes au Sénégal. Données ouvertes pour l'action.</p>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-gold btn-lg">
+          <i data-lucide="bar-chart-3"></i>
+          <span data-i18n="hero.cta1">Explorer le Dashboard</span>
+        </a>
+        <a href="indicateurs.html" class="btn btn-ghost-white btn-lg" data-i18n="hero.cta2">Voir les 55 indicateurs</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide" style="background-image:url('assets/images/hero/hero-2.jpg')">
+    <div class="hero-content">
+      <span class="hero-badge" data-i18n="hero.badge2">Autonomisation des femmes</span>
+      <h2 data-i18n="hero.title2">Mesurer les inégalités pour mieux agir</h2>
+      <p data-i18n="hero.subtitle2">55 indicateurs répartis en 9 piliers thématiques pour suivre les progrès en matière de droits des femmes.</p>
+      <a href="indicateurs.html" class="btn btn-ghost-white btn-lg" data-i18n="hero.cta3">Explorer les indicateurs</a>
+    </div>
+  </div>
+
+  <div class="hero-slide" style="background-image:url('assets/images/hero/hero-3.jpg')">
+    <div class="hero-content">
+      <span class="hero-badge" data-i18n="hero.badge3">Commission JIGEENINDEER</span>
+      <h2 data-i18n="hero.title3">73 femmes d'exception honorées depuis 2015</h2>
+      <p data-i18n="hero.subtitle3">Découvrez les récipiendaires des trophées JIGEENINDEER et leurs parcours inspirants.</p>
+      <a href="jigeenindeer.html" class="btn btn-gold btn-lg" data-i18n="hero.cta4">Découvrir la Commission</a>
+    </div>
+  </div>
+
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- ═══════════════ STATS BAR ═══════════════ -->
+<div class="container" style="position:relative;z-index:5">
+  <div class="stats-bar" id="homeStats">
+    <div class="stat-item">
+      <div class="stat-num">55</div>
+      <div class="stat-label">Indicateurs</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">14</div>
+      <div class="stat-label">Régions</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">9</div>
+      <div class="stat-label">Piliers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">73</div>
+      <div class="stat-label">Récipiendaires</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MISSION ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:center">
+      <div>
+        <span style="display:inline-block;background:rgba(108,74,182,.1);color:var(--violet);padding:.35rem 1rem;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:1rem" data-i18n="about.eyebrow">JEADER · Observatoire national</span>
+        <h2 data-i18n="home.presentation_title">Un outil de pilotage : suivre, analyser, agir.</h2>
+        <p style="margin:1rem 0 1.5rem;font-size:1.05rem" data-i18n="home.presentation_desc">
+          JIGEENINDEX SENEGAL agrège 55 indicateurs socio-économiques répartis en 9 piliers thématiques pour produire un score synthétique par région.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem">
+          <span style="background:rgba(108,74,182,.1);color:var(--violet);padding:.35rem .9rem;border-radius:999px;font-size:.85rem;font-weight:600" data-i18n="home.badge_open_data">Open Data</span>
+          <span style="background:rgba(242,201,76,.2);color:var(--deep);padding:.35rem .9rem;border-radius:999px;font-size:.85rem;font-weight:600" data-i18n="home.badge_regions">14 régions</span>
+          <span style="background:rgba(11,60,93,.08);color:var(--deep);padding:.35rem .9rem;border-radius:999px;font-size:.85rem;font-weight:600" data-i18n="home.badge_realtime">Données 2023-2026</span>
+        </div>
+        <p style="font-size:.8rem;color:var(--text-soft)" data-i18n="home.data_status">
+          Sources : ANSD (RGPH-5 2023, EDS-Continue 2023, ENES T2 2026, ENR-VFFS 2023-2024, ENREVG 2025), UIP (2025), ONU Femmes, OMS/UNICEF JMP (2024) · Plateforme mise à jour en décembre 2026
+        </p>
+      </div>
+      <div>
+        <img src="assets/images/about.jpg" alt="Femmes sénégalaises" style="border-radius:1rem;box-shadow:var(--shadow-lg);width:100%;height:auto" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 9 PILIERS ═══════════════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header">
+      <h2 data-i18n="home.pillars_title">Les 9 piliers de l'Index</h2>
+      <p>Chaque pilier regroupe plusieurs indicateurs complémentaires.</p>
+    </div>
+    <div class="grid grid-3" id="pillarPreview"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ APERÇU DASHBOARD ═══════════════ -->
+<section class="section section-deep">
+  <div class="container">
+    <div class="section-header">
+      <h2 style="color:#fff" data-i18n="home.dashboard_preview_title">Aperçu du Dashboard National</h2>
+    </div>
+    <div class="grid grid-3">
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:1rem;padding:2rem;text-align:center">
+        <p style="color:rgba(255,255,255,.7);font-size:.85rem;margin-bottom:.5rem" data-i18n="home.global_score">Score global</p>
+        <div id="previewScore" style="font-family:var(--font-heading);font-size:3.5rem;font-weight:800;color:var(--gold);line-height:1">—</div>
+        <p style="color:rgba(255,255,255,.5);font-size:.75rem;margin-top:.5rem" data-i18n="home.preview_score_label">Indice composite · 2024-2026</p>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:1rem;padding:2rem;grid-column:span 2">
+        <h3 style="color:#fff;font-size:1.05rem;margin-bottom:1rem" data-i18n="home.top_pillars">Scores par pilier</h3>
+        <div id="previewTopPillars"></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="dashboard.html" class="btn btn-gold" data-i18n="home.see_all">Voir tout →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CARTOGRAPHIE ═══════════════ -->
+<section class="section section-light">
+  <div class="container">
+    <div class="section-header">
+      <h2 data-i18n="home.map_preview_title">Cartographie régionale</h2>
+      <p>Les 14 régions du Sénégal — cliquez pour explorer.</p>
+    </div>
+    <div class="grid grid-4" id="previewMap"></div>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="cartographie.html" class="btn btn-violet" data-i18n="home.explore_map">Explorer la carte →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ RESSOURCES ═══════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 data-i18n="home.resources_title">Ressources & connaissances</h2>
+    </div>
+    <div class="grid grid-3">
+      <a href="indicateurs.html" class="card" style="text-decoration:none">
+        <div style="font-size:2.5rem;margin-bottom:.75rem">📊</div>
+        <h3 data-i18n="home.res_data_title">Données nationales</h3>
+        <p style="margin:.75rem 0 1rem" data-i18n="home.res_data_desc">Explorez les 55 indicateurs de JIGEENINDEX.</p>
+        <span style="color:var(--violet);font-weight:600;font-size:.9rem" data-i18n="home.explore">Explorer →</span>
+      </a>
+
+      <a href="cartographie.html" class="card" style="text-decoration:none">
+        <div style="font-size:2.5rem;margin-bottom:.75rem">🗺️</div>
+        <h3 data-i18n="home.res_regions_title">Profils régionaux</h3>
+        <p style="margin:.75rem 0 1rem" data-i18n="home.res_regions_desc">Découvrez les données des 14 régions.</p>
+        <span style="color:var(--violet);font-weight:600;font-size:.9rem" data-i18n="home.explore">Explorer →</span>
+      </a>
+
+      <a href="bibliotheque.html" class="card" style="text-decoration:none">
+        <div style="font-size:2.5rem;margin-bottom:.75rem">📚</div>
+        <h3 data-i18n="home.res_reports_title">Rapports & publications</h3>
+        <p style="margin:.75rem 0 1rem" data-i18n="home.res_reports_desc">Consultez les documents de référence.</p>
+        <span style="color:var(--violet);font-weight:600;font-size:.9rem" data-i18n="home.consult">Consulter →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA COMMISSION ═══════════════ -->
+<section class="section section-cream">
+  <div class="container" style="text-align:center;max-width:48rem">
+    <h2>Commission JIGEENINDEER</h2>
+    <p style="margin:1rem 0 2rem;font-size:1.1rem">
+      Depuis 2015, JEADER honore 73 femmes d'exception et inspire 1000+ femmes à travers le Sénégal.
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="jigeenindeer.html" class="btn btn-gold btn-lg">Découvrir la Commission</a>
+      <a href="commissions.html" class="btn btn-outline btn-lg">Les 9 commissions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h4>JIGEENINDEX</h4>
+      <p style="font-size:.85rem" data-i18n="footer.tagline">Observatoire digital national des conditions des femmes au Sénégal. Données ouvertes pour l'action.</p>
+    </div>
+    <div>
+      <h4 data-i18n="footer.observatory">Observatoire</h4>
+      <ul>
+        <li><a href="dashboard.html"    data-i18n="nav.dashboard">Tableau de bord</a></li>
+        <li><a href="cartographie.html" data-i18n="nav.cartographie">Cartographie</a></li>
+        <li><a href="indicateurs.html"  data-i18n="nav.indicateurs">Indicateurs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.resources">Ressources</h4>
+      <ul>
+        <li><a href="bibliotheque.html" data-i18n="nav.bibliotheque">Sources & publications</a></li>
+        <li><a href="signalement.html"  data-i18n="nav.signalement">Signalement</a></li>
+        <li><a href="evenements.html"   data-i18n="nav.evenements">Événements</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 data-i18n="footer.engagement">Engagement</h4>
+      <ul>
+        <li><a href="jigeenindeer.html" data-i18n="nav.jigeenindeer">Commission JIGEENINDEER</a></li>
+        <li><a href="partenaires.html"  data-i18n="nav.partenaires">Partenaires</a></li>
+        <li><a href="legal.html"        data-i18n="nav.legal">Mentions légales</a></li>
+        <li><a href="about.html"        data-i18n="nav.about">À propos</a></li>
+        <li><a href="contact.html"      data-i18n="nav.contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-i18n="footer.copyright">© 2015–2026 JEADER · JIGEENINDEX.org — Tous droits réservés ·</span>
+    <a href="legal.html" data-i18n="nav.legal">Mentions légales</a>
+  </div>
+</footer>
+
+<button id="backToTop" class="back-to-top" aria-label="Retour en haut">↑</button>
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>
